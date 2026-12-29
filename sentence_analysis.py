@@ -1,21 +1,20 @@
 
 def analyse_sentence(sentence):
     words = sentence.lower().split()
-
     frequency = {}
 
     for word in words:
         frequency[word] = frequency.get(word, 0) + 1
 
-    if words:
-        longest = max(words, key=len)
-    else:
-        longest = ""
+    longest = max(words, key=len) if words else ""
 
-    print("Number of words:", len(words))
-    print("Longest word:", longest)
-    print("Word frequency:", frequency)
+    return len(words), longest, frequency
 
 
 sentence = input("Enter a sentence: ")
-analyse_sentence(sentence)
+
+count, longest, frequency = analyse_sentence(sentence)
+
+print("Number of words:", count)
+print("Longest word:", longest)
+print("Word frequency:", frequency)
